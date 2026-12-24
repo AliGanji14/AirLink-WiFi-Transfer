@@ -1,0 +1,11 @@
+# AirLink - development, testing, and packaging dependencies
+# Install with: pip install -r requirements-dev.txt
+
+-r requirements.txt
+
+# Testing (httpx is required by FastAPI's TestClient)
+pytest==9.2.0
+httpx==0.29.0
+
+# Windows executable packaging
+pyinstaller==6.22.3

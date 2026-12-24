@@ -1,0 +1,16 @@
+[project]
+name = "airlink"
+version = "1.0.0"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["airlink/tests"]
+pythonpath = ["."]
+markers = [
+    "unit: fast pure functions",
+    "integration: FastAPI HTTP routes",
+]
+
+[tool.ruff]
+select = ["E", "F", "I"]
+line-length = 100

@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#f5f5f7">
+<title>AirLink</title>
+<link rel="stylesheet" href="/static/css/base.css">
+<link rel="stylesheet" href="/static/css/iphone.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📡</text></svg>">
+</head>
+<body>
+<div id="app">
+
+  <!-- ======================= Pairing screen ======================= -->
+  <section id="pair-screen" class="screen fade-in">
+    <div class="pair-hero">
+      <div class="brand-mark pair-logo">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1" fill="currentColor" stroke="none"/></svg>
+      </div>
+      <h1>AirLink</h1>
+      <p class="muted">Transfer files over your Wi-Fi.<br>No cables. No cloud.</p>
+    </div>
+    <div class="card card-pad pair-card">
+      <label class="field-label" for="pair-code">Pairing code</label>
+      <input id="pair-code" class="pair-input mono" inputmode="latin" autocomplete="off"
+             autocapitalize="characters" spellcheck="false" maxlength="8" placeholder="ABCD1234">
+      <label class="field-label" for="device-name">Device name</label>
+      <input id="device-name" class="pair-input" autocomplete="off" placeholder="My iPhone">
+      <button id="pair-btn" class="btn btn-primary btn-block">Connect</button>
+      <p id="pair-error" class="pair-error hidden"></p>
+      <p class="tiny muted pair-hint">Open the AirLink dashboard on your Windows PC and enter the 8-character code shown there.</p>
+      <p class="tiny" style="text-align:center;margin-top:12px"><a href="/guide">AirLink User Guide</a></p>
+    </div>
+  </section>
+
+  <!-- ======================= Main app ======================= -->
+  <section id="main-screen" class="screen hidden">
+
+    <header class="iph-header">
+      <div class="brand"><span class="brand-mark" style="width:30px;height:30px;border-radius:9px"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1" fill="currentColor" stroke="none"/></svg></span> AirLink</div>
+      <div style="display:flex;gap:8px;align-items:center">
+        <span id="conn-pill" class="pill"><span class="dot"></span>…</span>
+        <button id="theme-btn" class="btn-icon btn" data-theme-toggle-icon>🌙</button>
+      </div>
+    </header>
+
+    <!-- Tabs -->
+    <nav class="tabbar">
+      <button class="tab active" data-tab="send">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+        Send
+      </button>
+      <button class="tab" data-tab="receive">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+        Receive
+      </button>
+      <button class="tab" data-tab="activity">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        Activity
+      </button>
+    </nav>
+
+    <!-- ============ SEND TAB ============ -->
+    <main id="tab-send" class="tabpane">
+      <div id="drop-hint" class="send-hero card">
+        <div class="send-actions">
+          <button id="pick-photos" class="action-tile">
+            <span class="action-icon" style="background:linear-gradient(145deg,#ff9f0a,#ff6b35)">🖼️</span>
+            <span>Photos</span>
+          </button>
+          <button id="pick-videos" class="action-tile">
+            <span class="action-icon" style="background:linear-gradient(145deg,#bf5af2,#7d5cff)">🎬</span>
+            <span>Videos</span>
+          </button>
+          <button id="pick-files" class="action-tile">
+            <span class="action-icon" style="background:linear-gradient(145deg,#0a84ff,#0066cc)">📄</span>
+            <span>Files</span>
+          </button>
+          <button id="pick-folder" class="action-tile">
+            <span class="action-icon" style="background:linear-gradient(145deg,#30d158,#28a745)">📁</span>
+            <span>Folder</span>
+          </button>
+        </div>
+        <p class="tiny muted" id="picker-note">Photos &amp; Videos use your library picker. Files opens the Files app.</p>
+        <input type="file" id="input-photos" accept="image/*" multiple hidden>
+        <input type="file" id="input-videos" accept="video/*" multiple hidden>
+        <input type="file" id="input-files" multiple hidden>
+        <input type="file" id="input-folder" webkitdirectory multiple hidden>
+      </div>
+
+      <!-- Selected queue -->
+      <div id="queue-section" class="hidden">
+        <div class="section-row">
+          <h3>Selected <span id="queue-count" class="muted"></span></h3>
+          <div style="display:flex;gap:8px">
+            <button id="send-all" class="btn btn-primary btn-sm">Send All</button>
+            <button id="clear-queue" class="btn btn-ghost btn-sm">Clear</button>
+          </div>
+        </div>
+        <ul id="queue-list" class="file-list"></ul>
+      </div>
+
+      <!-- Active transfers -->
+      <div id="uplift-section" class="hidden">
+        <div class="section-row"><h3>Transferring</h3><button id="cancel-all" class="btn btn-danger btn-sm">Cancel All</button></div>
+        <ul id="uplift-list" class="file-list"></ul>
+      </div>
+    </main>
+
+    <!-- ============ RECEIVE TAB ============ -->
+    <main id="tab-receive" class="tabpane hidden">
+      <div class="section-row"><h3>On your PC</h3><span id="storage-free" class="tiny muted"></span></div>
+      <div id="pc-breadcrumbs" class="crumbs"></div>
+      <ul id="pc-list" class="file-list"></ul>
+      <div id="pc-empty" class="empty-state hidden">
+        <span style="font-size:42px">🗂️</span>
+        <p class="muted">No files on the PC yet.<br>Send something from this phone or drop files into the storage folder.</p>
+      </div>
+      <div id="sel-bar" class="selbar hidden">
+        <span id="sel-count">0 selected</span>
+        <div style="display:flex;gap:8px">
+          <button id="sel-clear" class="btn btn-ghost btn-sm">Clear</button>
+          <button id="sel-download" class="btn btn-primary btn-sm">Download</button>
+        </div>
+      </div>
+      <!-- download progress -->
+      <div id="dl-section" class="hidden">
+        <div class="section-row"><h3>Downloading</h3></div>
+        <ul id="dl-list" class="file-list"></ul>
+      </div>
+    </main>
+
+    <!-- ============ ACTIVITY TAB ============ -->
+    <main id="tab-activity" class="tabpane hidden">
+      <div class="section-row"><h3>Recent transfers</h3><button id="refresh-history" class="btn btn-ghost btn-sm">Refresh</button></div>
+      <ul id="history-list" class="file-list"></ul>
+      <div id="history-empty" class="empty-state hidden">
+        <span style="font-size:42px">🕘</span>
+        <p class="muted">No transfers yet.</p>
+      </div>
+    </main>
+
+    <footer class="iph-footer">
+      <span id="device-line" class="tiny muted"></span>
+      <div style="display:flex;gap:8px;align-items:center">
+        <a href="/guide" class="btn btn-ghost btn-sm" style="text-decoration:none">Guide</a>
+        <button id="logout-btn" class="btn btn-ghost btn-sm">Unpair</button>
+      </div>
+    </footer>
+  </section>
+</div>
+
+<script src="/static/js/common.js"></script>
+<script src="/static/js/transfer-client.js"></script>
+<script src="/static/js/iphone.js"></script>
+</body>
+</html>

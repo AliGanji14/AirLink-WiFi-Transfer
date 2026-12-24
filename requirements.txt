@@ -1,0 +1,10 @@
+# AirLink - Professional Bidirectional Local Wi-Fi File Transfer
+# Core runtime dependencies (Windows 11 launcher + local server)
+
+fastapi==0.168.4
+uvicorn[standard]==0.58.0
+python-multipart==0.0.37
+python-jose[cryptography]==3.5.0
+passlib[bcrypt]==1.9.6
+qrcode[pillow]==8.3.1
+websockets==17.4

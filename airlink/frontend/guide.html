@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Do I Use AirLink? | AirLink Guide</title>
+<link rel="stylesheet" href="/static/css/base.css">
+<link rel="stylesheet" href="/static/css/guide.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📡</text></svg>">
+</head>
+<body class="guide-body">
+
+<header class="guide-top">
+  <a class="brand" href="/">
+    <span class="brand-mark">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1" fill="currentColor" stroke="none"/></svg>
+    </span>
+    <span>AirLink</span>
+  </a>
+  <a class="btn btn-ghost btn-sm" href="/" target="_top" id="back-link">← Back to app</a>
+</header>
+
+<main class="guide-wrap">
+
+  <section class="guide-hero">
+    <h1>How Do I Use AirLink?</h1>
+    <p class="lead">
+      This guide walks you through moving photos, videos, and files from your iPhone to your
+      Windows laptop — and back. No cable, no internet connection, and no app to install on your iPhone.
+    </p>
+    <div class="quick-steps">
+      <div class="quick-step"><span>1</span>Open the app on Windows</div>
+      <div class="quick-step"><span>2</span>Choose a folder and click Start</div>
+      <div class="quick-step"><span>3</span>Scan the QR code and enter the code</div>
+      <div class="quick-step"><span>4</span>Click Send All or Get</div>
+    </div>
+  </section>
+
+  <ol class="steps">
+
+    <!-- ================= 1 ================= -->
+    <li class="step">
+      <div class="step-head"><span class="step-num">1</span><h2>Open the app on Windows</h2></div>
+      <div class="step-body">
+        <p>Double-click the file <b>AirLinkLauncher.exe</b>. A small window called <b>AirLink Launcher</b> opens.</p>
+        <p>This window only turns AirLink on and off; the app itself opens in your browser, and there is nothing to install.</p>
+        <figure>
+          <img class="shot-launcher" src="/static/images/launcher.png" alt="The AirLink Launcher window" loading="lazy">
+          <figcaption>AirLink Launcher: choose a folder and port, then click Start AirLink</figcaption>
+        </figure>
+        <div class="tip"><b>Note:</b> AirLink does not start automatically when you turn on your laptop; open it whenever you need it.</div>
+      </div>
+    </li>
+
+    <!-- ================= 2 ================= -->
+    <li class="step">
+      <div class="step-head"><span class="step-num">2</span><h2>Connect your iPhone and laptop to the same Wi-Fi</h2></div>
+      <div class="step-body">
+        <p>Both devices must be on the <b>same Wi-Fi network</b>:</p>
+        <ul>
+          <li><b>On your iPhone:</b> go to Settings ← Wi‑Fi and choose your home network.</li>
+          <li><b>On Windows:</b> click the Wi‑Fi icon at the bottom of the screen (near the clock) and choose the same network.</li>
+        </ul>
+        <div class="tip"><b>Note:</b> You don't need internet! Both devices only need to be connected to the same router. If you don't have home Wi-Fi, turn on your iPhone's Personal Hotspot and connect your laptop to it.</div>
+      </div>
+    </li>
+
+    <!-- ================= 3 ================= -->
+    <li class="step">
+      <div class="step-head"><span class="step-num">3</span><h2>Choose a destination folder and click Start</h2></div>
+      <div class="step-body">
+        <p>In the AirLink window:</p>
+        <ul>
+          <li>Click <b>Browse…</b> and choose the folder where you want your files to be saved (for example, the Pictures folder or a new folder called AirLink).</li>
+          <li>Leave the port at <b>8765</b>.</li>
+          <li>Click the blue <b>Start AirLink</b> button.</li>
+        </ul>
+        <p>After a moment, your browser opens automatically and shows the <b>AirLink dashboard</b>. If the browser doesn't open, click <b>Open dashboard in browser</b>.</p>
+        <div class="tip"><b>Note:</b> When you're done, stop the server with <b>Stop</b> in the AirLink window (or <b>Stop server</b> in the dashboard). Files you've transferred are not deleted.</div>
+      </div>
+    </li>
+
+    <!-- ================= 4 ================= -->
+    <li class="step">
+      <div class="step-head"><span class="step-num">4</span><h2>Scan the QR code and connect your iPhone</h2></div>
+      <div class="step-body">
+        <p>On the dashboard you'll see a <b>QR code</b> and, below it, an 8-character code called the <b>Pairing code</b>.</p>
+        <figure>
+          <img src="/static/images/dashboard.png" alt="The AirLink dashboard" loading="lazy">
+          <figcaption>AirLink dashboard: QR code, connection address, and pairing code</figcaption>
+        </figure>
+        <ul>
+          <li>Open the <b>iPhone Camera</b>, point it at the QR code, and tap the notification that appears to open AirLink in Safari.</li>
+          <li>If you can't scan the QR code, open Safari and type the address shown below the QR code (for example, <span class="ltr-inline" dir="ltr">http://192.168.1.50:8765</span>).</li>
+          <li>On the iPhone page, enter the 8-character code from the dashboard in the <b>Pairing code</b> box and tap <b>Connect</b>.</li>
+        </ul>
+        <figure>
+          <img class="shot-phone" src="/static/images/iphone-pair.png" alt="iPhone pairing screen" loading="lazy">
+          <figcaption>iPhone pairing screen: enter the 8-character code from the dashboard and tap Connect</figcaption>
+        </figure>
+        <div class="tip"><b>Note:</b> If you type the wrong code or it expires, click <b>New code</b> on the dashboard and enter the new code. Once connected, the main screen opens with three tabs: <b>Send</b>, <b>Receive</b>, and <b>Activity</b>.</div>
+      </div>
+    </li>
+
+    <!-- ================= 5 ================= -->
+    <li class="step">
+      <div class="step-head"><span class="step-num">5</span><h2>Send photos and videos from your iPhone to Windows</h2></div>
+      <div class="step-body">
+        <p>On the iPhone screen, in the <b>Send</b> tab, choose one of the buttons:</p>
+        <ul>
+          <li><b>Photos</b> for photos (you can select several at once)</li>
+          <li><b>Videos</b> for videos</li>
+          <li><b>Files</b> for any file from the Files app</li>
+          <li><b>Folder</b> to send an entire folder, including its subfolders</li>
+        </ul>
+        <p>After selecting, your files appear in the <b>Selected</b> section. Tap <b>Send All</b>.</p>
+        <figure>
+          <img class="shot-phone" src="/static/images/iphone-send.png" alt="Send tab on iPhone" loading="lazy">
+          <figcaption>Send tab: selected files and the Send All button</figcaption>
+        </figure>
+        <p>While sending, you'll see a progress bar for each file, the percentage, the speed, and the time remaining. To cancel a file, tap ✕ on that file.</p>
+        <div class="tip"><b>Note:</b> Photos and videos are transferred unchanged, in their original quality.</div>
+      </div>
+    </li>
+
+    <!-- ================= 6 ================= -->
+    <li class="step">
+      <div class="step-head"><span class="step-num">6</span><h2>Where are my files saved?</h2></div>
+      <div class="step-body">
+        <p>Files are saved in <b>exactly the folder</b> you chose in step 3. The path to this folder is shown in the dashboard next to <b>Storage</b>.</p>
+        <ul>
+          <li>To see the saved files, open the <b>Files</b> tab in the dashboard.</li>
+          <li>If a file with the same name already exists, AirLink creates a new name with a number — for example, <span class="ltr-inline" dir="ltr">IMG_2041 (1).JPG</span>. Nothing is deleted or overwritten.</li>
+          <li>If you sent a whole folder, the folder structure is preserved in the same location.</li>
+        </ul>
+        <div class="tip"><b>Note:</b> If you don't choose a folder when you click Start, an <span class="ltr-inline" dir="ltr">AirLink Storage</span> folder is created next to the app.</div>
+      </div>
+    </li>
+
+    <!-- ================= 7 ================= -->
+    <li class="step">
+      <div class="step-head"><span class="step-num">7</span><h2>Transfer files from Windows to your iPhone</h2></div>
+      <div class="step-body">
+        <p>On your iPhone, open the <b>Receive</b> tab. You'll see the files and folders from your laptop's folder.</p>
+        <figure>
+          <img class="shot-phone" src="/static/images/iphone-receive.png" alt="Receive tab on iPhone" loading="lazy">
+          <figcaption>Receive tab: files and folders from your laptop; tap Get to download a file</figcaption>
+        </figure>
+        <ul>
+          <li><b>One file:</b> tap <b>Get</b>. Safari downloads the file and saves it in the Files app (Downloads).</li>
+          <li><b>Several files at once:</b> tick the square next to each file, then tap <b>Download</b> at the bottom of the screen to combine them into one ZIP file.</li>
+          <li><b>A whole folder:</b> tap <b>ZIP</b> next to the folder name.</li>
+          <li><b>Open a folder:</b> tap the folder name.</li>
+        </ul>
+        <div class="tip"><b>Note:</b> If you add a new file to the Windows folder, tap the Receive tab once to refresh the list.</div>
+      </div>
+    </li>
+
+    <!-- ================= 8 ================= -->
+    <li class="step">
+      <div class="step-head"><span class="step-num">8</span><h2>How do I know the transfer succeeded?</h2></div>
+      <div class="step-body">
+        <ul>
+          <li><b>On your iPhone:</b> when the transfer finishes, you'll see a green <b>✓</b> next to the file and a "Sent…" message.</li>
+          <li><b>In the Windows dashboard:</b> the <b>Live transfers</b> section shows progress in real time, and the <b>History</b> tab records the status as <b>completed</b>.</li>
+          <li><b>In the destination folder:</b> check the file — its name and size should match the original.</li>
+          <li>At the end of every transfer, AirLink verifies the file's integrity with a digital fingerprint (SHA‑256) so you can be sure it arrived complete and undamaged.</li>
+        </ul>
+        <div class="tip"><b>If the transfer was interrupted:</b> tap Send (or Get) again; the transfer resumes from where it stopped, so you don't have to start over.</div>
+      </div>
+    </li>
+  </ol>
+
+  <section class="tips">
+    <h2>A few useful tips</h2>
+    <ul>
+      <li>To turn AirLink off: use <b>Stop server</b> in the dashboard or <b>Stop</b> in the AirLink window.</li>
+      <li>If your iPhone can't open the AirLink page: make sure both devices are on the same Wi-Fi, and allow AirLink through Windows Firewall (the steps are in the dashboard under <b>Settings</b>).</li>
+      <li>AirLink only runs on your home Wi-Fi network and never connects to the internet.</li>
+      <li>Each device needs the 8-character code to connect; this code keeps unknown devices out.</li>
+    </ul>
+  </section>
+
+  <p class="guide-foot">AirLink Guide · Version 1.0</p>
+</main>
+
+<script>
+  // When embedded inside the dashboard, hide the standalone top bar.
+  if (new URLSearchParams(location.search).get("embed") === "1") {
+    document.body.classList.add("embed");
+  }
+</script>
+</body>
+</html>

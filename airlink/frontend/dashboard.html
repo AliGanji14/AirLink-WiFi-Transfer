@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AirLink Dashboard</title>
+<link rel="stylesheet" href="/static/css/base.css">
+<link rel="stylesheet" href="/static/css/dashboard.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📡</text></svg>">
+</head>
+<body>
+<div class="shell">
+
+  <!-- ===================== Sidebar ===================== -->
+  <aside class="sidebar">
+    <div class="brand">
+      <span class="brand-mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><circle cx="12" cy="20" r="1" fill="currentColor" stroke="none"/></svg>
+      </span>
+      <span>AirLink<small>Local Wi-Fi transfer</small></span>
+    </div>
+
+    <div class="side-status">
+      <span id="server-pill" class="pill pill-success"><span class="dot dot-success dot-pulse"></span>Server running</span>
+      <span id="ws-pill" class="pill"><span class="dot"></span>…</span>
+    </div>
+
+    <nav class="side-nav">
+      <button class="nav-item active" data-view="overview">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg>
+        Overview
+      </button>
+      <button class="nav-item" data-view="files">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+        Files
+        <span id="nav-file-count" class="nav-badge hidden">0</span>
+      </button>
+      <button class="nav-item" data-view="devices">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        Devices
+        <span id="nav-device-count" class="nav-badge hidden">0</span>
+      </button>
+      <button class="nav-item" data-view="history">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        History
+      </button>
+      <button class="nav-item" data-view="settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        Settings
+      </button>
+      <button class="nav-item" data-view="guide">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        Guide
+      </button>
+    </nav>
+
+    <div class="side-footer">
+      <button id="theme-btn" class="btn btn-icon" data-theme-toggle-icon title="Toggle theme">🌙</button>
+      <button id="shutdown-btn" class="btn btn-danger btn-sm" title="Stop the AirLink server">Stop server</button>
+    </div>
+  </aside>
+
+  <!-- ===================== Main ===================== -->
+  <main class="main">
+
+    <!-- ============ OVERVIEW ============ -->
+    <section id="view-overview" class="view">
+      <div class="overview-grid">
+
+        <!-- Connect card -->
+        <div class="card card-pad connect-card">
+          <div class="card-title">Connect your iPhone</div>
+          <div class="connect-body">
+            <div class="qr-wrap" id="qr-wrap">
+              <img id="qr-img" alt="AirLink QR code" title="Scan with iPhone camera">
+              <div class="qr-loading" id="qr-loading"><div class="spinner"></div></div>
+            </div>
+            <div class="connect-info">
+              <div class="info-row">
+                <span class="info-label">Address</span>
+                <button class="url-chip mono" id="url-chip" title="Click to copy">…</button>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Pairing code</span>
+                <div class="paircode-row">
+                  <span id="pairing-code" class="paircode mono">————</span>
+                  <button id="new-code-btn" class="btn btn-ghost btn-sm">New code</button>
+                </div>
+              </div>
+              <div class="info-row">
+                <span class="info-label">Storage</span>
+                <span class="storage-path" id="storage-path" title="">…</span>
+              </div>
+              <p class="tiny muted connect-hint">On your iPhone, open the Camera app, point it at the QR code, then tap the link — or open <span class="mono">http://<ip>:<port></span> manually. Enter the pairing code to connect. Both devices must be on the same Wi-Fi.</p>
+              <p class="tiny"><a href="/guide" target="_blank" rel="noopener">AirLink User Guide →</a></p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Status cards -->
+        <div class="stat-cards">
+          <div class="card card-pad stat-card">
+            <div class="stat-top"><span class="stat-label">iPhone</span><span id="devices-pill" class="pill"><span class="dot"></span>—</span></div>
+            <div class="stat-value" id="online-count">0</div>
+            <div class="tiny muted"><span id="paired-count">0</span> paired device(s)</div>
+          </div>
+          <div class="card card-pad stat-card">
+            <div class="stat-top"><span class="stat-label">Active transfers</span><span class="pill pill-accent" id="active-pill">—</span></div>
+            <div class="stat-value" id="active-count">0</div>
+            <div class="tiny muted"><span id="speed-now">0 B/s</span> total</div>
+          </div>
+          <div class="card card-pad stat-card">
+            <div class="stat-top"><span class="stat-label">Storage free</span></div>
+            <div class="stat-value" id="free-space">…</div>
+            <div class="progress" style="margin-top:9px"><div class="progress-fill" id="disk-bar" style="width:0%"></div></div>
+            <div class="tiny muted" id="disk-sub" style="margin-top:6px">…</div>
+          </div>
+        </div>
+
+        <!-- Active transfer list -->
+        <div class="card card-pad active-card">
+          <div class="card-title">Live transfers</div>
+          <ul id="active-list" class="alist"></ul>
+          <div id="active-empty" class="empty-inline muted tiny">No transfers in progress. Waiting for activity…</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FILES ============ -->
+    <section id="view-files" class="view hidden">
+      <div class="view-head">
+        <h2>Files</h2>
+        <div style="display:flex;gap:8px;align-items:center">
+          <span id="files-storage-info" class="tiny muted"></span>
+          <button id="files-refresh" class="btn btn-ghost btn-sm">Refresh</button>
+        </div>
+      </div>
+      <div class="card" style="overflow:hidden">
+        <table class="ftable">
+          <thead><tr><th style="width:34px"></th><th>Name</th><th style="width:120px">Size</th><th style="width:170px">Modified</th><th style="width:210px"></th></tr></thead>
+          <tbody id="files-tbody"></tbody>
+        </table>
+        <div id="files-empty" class="empty-state hidden">
+          <span style="font-size:44px">📂</span>
+          <p class="muted">No files yet. Send photos from your iPhone or copy files into the storage folder.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ DEVICES ============ -->
+    <section id="view-devices" class="view hidden">
+      <div class="view-head"><h2>Devices</h2></div>
+      <ul id="devices-list" class="dlist"></ul>
+      <div id="devices-empty" class="empty-state hidden">
+        <span style="font-size:44px">📱</span>
+        <p class="muted">No devices have paired yet. Show the pairing code on the Overview page and connect your iPhone.</p>
+      </div>
+    </section>
+
+    <!-- ============ HISTORY ============ -->
+    <section id="view-history" class="view hidden">
+      <div class="view-head">
+        <h2>Transfer history</h2>
+        <button id="history-refresh" class="btn btn-ghost btn-sm">Refresh</button>
+      </div>
+      <div class="card" style="overflow:hidden">
+        <table class="ftable">
+          <thead><tr><th>File</th><th style="width:130px">Direction</th><th style="width:110px">Size</th><th style="width:130px">Device</th><th style="width:150px">Status</th><th style="width:160px">When</th></tr></thead>
+          <tbody id="history-tbody"></tbody>
+        </table>
+        <div id="history-empty" class="empty-state hidden">
+          <span style="font-size:44px">🕘</span>
+          <p class="muted">No transfers recorded yet.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SETTINGS ============ -->
+    <section id="view-settings" class="view hidden">
+      <div class="view-head"><h2>Settings</h2></div>
+      <div class="settings-grid">
+        <div class="card card-pad">
+          <div class="card-title">Connection</div>
+          <div class="set-row"><span>Server address</span><span class="mono" id="set-url">…</span></div>
+          <div class="set-row"><span>Port</span><span class="mono" id="set-port">…</span></div>
+          <div class="set-row"><span>Chunk size</span><span class="mono" id="set-chunk">…</span></div>
+          <div class="set-row"><span>Max file size</span><span class="mono" id="set-maxfile">…</span></div>
+          <div class="set-row"><span>Session expiry</span><span class="mono" id="set-expiry">…</span></div>
+          <div class="set-row"><span>Server version</span><span class="mono" id="set-version">…</span></div>
+        </div>
+        <div class="card card-pad">
+          <div class="card-title">Storage</div>
+          <div class="set-col">
+            <span class="muted tiny">Destination folder (set in the AirLink Launcher)</span>
+            <code class="storage-path" id="set-storage">…</code>
+          </div>
+          <div class="set-row" style="margin-top:12px"><span>Free space</span><span class="mono" id="set-free">…</span></div>
+          <div class="set-row"><span>Total space</span><span class="mono" id="set-total">…</span></div>
+        </div>
+        <div class="card card-pad">
+          <div class="card-title">Windows Firewall</div>
+          <p class="tiny muted" style="margin-bottom:12px">If your iPhone cannot connect, allow AirLink through the Windows Firewall.</p>
+          <pre id="firewall-pre" class="firewall-pre tiny"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ GUIDE ============ -->
+    <section id="view-guide" class="view hidden">
+      <div class="view-head">
+        <h2>How Do I Use AirLink?</h2>
+        <a class="btn btn-ghost btn-sm" href="/guide" target="_blank" rel="noopener">Open in new window ↗</a>
+      </div>
+      <iframe class="guide-frame" src="/guide?embed=1" title="AirLink User Guide" loading="lazy"></iframe>
+    </section>
+
+  </main>
+</div>
+
+<script src="/static/js/common.js"></script>
+<script src="/static/js/dashboard.js"></script>
+</body>
+</html>
